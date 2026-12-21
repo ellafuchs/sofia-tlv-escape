@@ -919,7 +919,7 @@ function fresh() {
 }
 let S = load();
 let lastView = -1;
-if (/test/i.test(location.hash)) S.test = true;
+S.test = /test/i.test(location.hash);
 let chipTaps = 0, chipT = 0;
 let openItem = null;
 
@@ -1729,7 +1729,7 @@ function act(a, el) {
       break;
     }
     case "skip": goTo(S.view + 1); break;
-    case "testoff": S.test = false; save(); render(); toast("מצב בדיקה כבוי"); break;
+    case "testoff": S.test = false; if (location.hash) history.replaceState(null, "", location.pathname + location.search); save(); render(); toast("מצב בדיקה כבוי"); break;
     case "back": goTo(S.view - 1); break;
     case "resume": goTo(S.room); break;
     case "goto": goTo(+d.i); break;
