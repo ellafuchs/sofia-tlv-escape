@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<meta name="description" content="חדר בריחה לטיסה: מסופיה לנתב״ג. 9 חדרים, בלי קליטה." />
+<meta name="description" content="מסע בריחה לטיסה: מסופיה לנתב״ג. 9 תחנות, בלי קליטה." />
 <title>SOF → TLV · חדר בריחה</title>
 <style>
   /* ============ עריכה מהירה: ההודעה בסוף נמצאת ב-CONFIG בתחתית הקובץ ============ */
@@ -864,31 +864,31 @@ const HOTSPOTS = [
 ];
 
 const ROOMS = [
-  { kicker: "ROOM 01 · SOFIA", title: "חדר 4271, מלון בסופיה",
+  { kicker: "STOP 01 · SOFIA", title: "חדר 4271, מלון בסופיה",
     intro: "נגה, המונית למטה והטיסה לא תחכה. הדרכון נעול בכספת. אלי נשבעה שהיא זוכרת את הקוד, יהונתן מצא פתק עם רמזים. פצחי את הקוד.",
     hints: ["738: אף ספרה לא נכונה, אז 7, 3, 8 בחוץ. ב-780 נשאר רק ה-0: הוא בקוד, אבל לא בסוף.", "ב-206 ה-0 באמצע וזה ״לא במקום״, אז 0 בהתחלה. ב-682 ה-6 לא יכול להיות ראשון (0 שם), אז 2 בסוף.", "ב-614 ספרה אחת נכונה במקום אחר. 6 כבר בחוץ, 1 אין לאן להזיז, נשאר 4 באמצע. הקוד: 042"] },
-  { kicker: "ROOM 02 · TAXI", title: "מונית לשדה התעופה",
+  { kicker: "STOP 02 · TAXI", title: "מונית לשדה התעופה",
     intro: "03:20 לפנות בוקר בסופיה. הרחובות ריקים, והנהג נעצר ברמזור. הוא מביט במראה ומודיע שהוא לא זז עד שתפתרי את החידה שלו.",
     hints: ["זה משהו שמשתמשים בו כשמטיילים (ויש אחד כזה על המושב ליד הנהג).", "פעם היו מקפלים אותו, היום הוא בטלפון.", "מפה"] },
-  { kicker: "ROOM 03 · CHECK-IN", title: "דלפק הצ׳ק-אין",
+  { kicker: "STOP 03 · CHECK-IN", title: "דלפק הצ׳ק-אין",
     intro: "התור מאחורייך מתארך. הפקידה שוקלת את המזוודה והתיק ביחד, נועלת את המסך ודורשת שתחשבי את המשקל המדויק לפני שתדפיס כרטיס עלייה.",
     hints: ["אם התיק שוקל X, המזוודה שוקלת X + 20.", "X + (X + 20) = 30", "5"] },
-  { kicker: "ROOM 04 · DEPARTURES", title: "לוח ההמראות",
+  { kicker: "STOP 04 · DEPARTURES", title: "לוח ההמראות",
     intro: "בדרך לבידוק כרטיס העלייה נקרע בדיוק בשורה של השער. הצליבי את מה שנשאר מהכרטיס עם לוח ההמראות לפני שהשער נסגר.",
     hints: ["קודם סנני: רק טיסות ל-TEL AVIV.", "מבין הטיסות לתל אביב: אחרי 05:00 בבוקר, לא מבוטלת, שער זוגי. נשארת W6 4427."] },
-  { kicker: "ROOM 05 · GATE AREA", title: "הקרב על השקע",
+  { kicker: "STOP 05 · GATE AREA", title: "הקרב על השקע",
     intro: "הסוללה שלך על 3%, אלי כבר על 1% ויהונתן איבד תקווה. יש שקע אחד באולם, והבחור עם שלושת המטענים לא מתכוון לוותר. (כן, כמו וורמס — גרירה על המסך או סליידרים.)",
     hints: ["אפשר לגרור על המסך כדי לכוון: הכיוון והמרחק מהתולעת קובעים זווית וכוח.", "שימי לב לרוח למעלה. רוח נגדית = יותר כוח.", "נסי בערך 60° ו-75% כוח, ותקני לפי הפגיעה."] },
-  { kicker: "ROOM 06 · GATE " + CONFIG.gate, title: "המתנה בשער " + CONFIG.gate,
+  { kicker: "STOP 06 · GATE " + CONFIG.gate, title: "המתנה בשער " + CONFIG.gate,
     intro: "טיסת הבוקר W6 4427 יוצאת בדיוק בזמן! יש עוד 20 דקות עד העלייה למטוס, ומצאת על המושב חוברת קונקשנס: 16 מילים, 4 קבוצות של 4.",
     hints: ["יש קבוצה של מילים שבאות אחרי ״כרטיס ___״.", "דרכון, אוזניות... מה עוד דוחפים לתיק ברגע האחרון?"] },
-  { kicker: "ROOM 07 · SEAT " + CONFIG.seat, title: "מגזין הטיסה, עמוד 34",
+  { kicker: "STOP 07 · SEAT " + CONFIG.seat, title: "מגזין הטיסה, עמוד 34",
     intro: "שורה 23. סודוקו 6×6 שמישהו התחיל בעט ונטש. בכל שורה, עמודה ומלבן 2×3: המספרים 1–6, כל אחד פעם אחת.",
     hints: ["המלבנים (2 שורות × 3 עמודות) מסומנים בקו עבה.", "בשורה התחתונה חסרים 2, 4, 5, 6. בדקי מה כבר יש בכל עמודה."] },
-  { kicker: "ROOM 08 · COCKPIT", title: "בגובה 35,000 רגל",
+  { kicker: "STOP 08 · COCKPIT", title: "בגובה 35,000 רגל",
     intro: "הודעה דחופה מהקוקפיט: הטייס שכח את מילת הקוד להנמכה. מילה עברית אמיתית בת 5 אותיות, 6 ניסיונות. (מילים מומצאות לא עוברות!)",
     hints: ["משהו שמהדקים במטוס לפני המראה ונחיתה.", "ח _ _ _ ה"] },
-  { kicker: "ROOM 09 · TLV", title: "ביקורת גבולות, נתב״ג",
+  { kicker: "STOP 09 · TLV", title: "ביקורת גבולות, נתב״ג",
     intro: "כמעט בבית. הפקידה בוחנת את הדרכון שלך בחשדנות. שלוש שאלות אימות ועוד דרישה מפתיעה אחת — ואת בחוץ.",
     hints: ["הכל כתוב בתיק שלך למטה: לחצי על 🎫 כרטיס עלייה.", "042 · " + CONFIG.gate + " · " + CONFIG.seat] }
 ];
@@ -1033,13 +1033,13 @@ function render() {
         <div class="room-kicker"><span>${R.kicker}</span></div>
         <h1 class="room-title ${entering ? "flip" : ""}">${esc(R.title)}</h1>
         <p class="room-intro">${R.intro}</p>
-        ${V > 0 ? `<button class="back-btn" data-a="back" id="back-btn">→ חזרה לחדר הקודם</button>` : ""}
+        ${V > 0 ? `<button class="back-btn" data-a="back" id="back-btn">→ חזרה לתחנה הקודמת</button>` : ""}
         ${S.test ? `<div class="test-bar">
           <div class="test-top"><b>🛠 מצב בדיקה</b><button data-a="testoff">כיבוי</button></div>
           <div class="test-rooms">${ROOMS.map((r, i) => `<button class="${i === V ? "on" : ""}" data-a="goto" data-i="${i}">${i + 1}</button>`).join("")}</div>
           ${V < ROOMS.length - 1 ? `<button class="test-skip" data-a="skip">לדלג לחדר הבא ←</button>` : ""}
         </div>` : ""}
-        ${V < S.room ? `<div class="past-note">את בחדר שכבר עברת. <button data-a="resume">לחזור לחדר הנוכחי ←</button></div>` : ""}
+        ${V < S.room ? `<div class="past-note">את בתחנה שכבר עברת. <button data-a="resume">לחזור לתחנה הנוכחית ←</button></div>` : ""}
       </div>
       <div class="room-body">
         ${window.SCENES && window.SCENES[V] ? `
@@ -1081,7 +1081,7 @@ function viewHud() {
 function viewRoute() {
   const n = ROOMS.length, cur = Math.min(S.view, n), prog = Math.min(S.room, n);
   const pct = prog >= n ? 100 : (prog / (n - 1)) * 100;
-  const label = cur >= n ? "נחתת" : "חדר " + (cur + 1) + " מתוך " + n + " · " + STOP_NAMES[cur];
+  const label = cur >= n ? "נחתת" : "תחנה " + (cur + 1) + " מתוך " + n + " · " + STOP_NAMES[cur];
   return `
     <section class="route">
       <div class="route-ends">
@@ -1112,7 +1112,7 @@ function viewStart() {
   return `
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:10px 0;">
       <div class="pass">
-        <div class="pass-top"><span>W6 4427 · 05:45 → 08:15</span><span>ESCAPE · 9 ROOMS</span></div>
+        <div class="pass-top"><span>W6 4427 · 05:45 → 08:15</span><span>ESCAPE · 9 STOPS</span></div>
         <div class="pass-mid">
           <div><div class="code">SOF</div><div class="city">Sofia</div></div>
           <div class="plane">✈</div>
@@ -1124,7 +1124,7 @@ function viewStart() {
           <div><small>GATE</small>??</div>
         </div>
         <div class="pass-tear">
-          <p><b>נגה</b> — את בסופיה, והטיסה הביתה לא תחכה (אלי ויהונתן איתך ויכולים לעזור).<br>9 חדרי בריחה, חידות אמיתיות, בלי קליטה ובלי גוגל.</p>
+          <p><b>נגה</b> — את בסופיה, והטיסה הביתה לא תחכה (אלי ויהונתן איתך ויכולים לעזור).<br>מסע בריחה אחד ב-9 תחנות, חידות אמיתיות, בלי קליטה ובלי גוגל.</p>
           <button class="btn btn-amber btn-full" data-a="start" id="start-btn">להתחיל את המסע</button>
         </div>
       </div>
@@ -1647,7 +1647,7 @@ function viewEnd() {
       <div class="room-head">
         <div class="room-kicker"><span>ARRIVED · TLV</span><span>${ROOMS.length}/${ROOMS.length}</span></div>
         <h1 class="room-title">${esc(CONFIG.finalTitle)}</h1>
-        <p class="room-intro">יצאת מסופיה, עברת ${ROOMS.length} חדרים ונחתת בנתב״ג.</p>
+        <p class="room-intro">יצאת מסופיה, עברת ${ROOMS.length} תחנות ונחתת בנתב״ג.</p>
       </div>
       <div class="room-body">
         ${window.SCENES && window.SCENES[9] ? `<div class="scene-frame">${window.SCENES[9]}<span class="scene-time">ARRIVED · TLV</span></div>` : ""}
