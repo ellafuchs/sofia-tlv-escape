@@ -947,22 +947,23 @@ const sBad = () => { tone(190, .14, "square", .035); tone(150, .16, "square", .0
 const sGood = () => { tone(523, .1, "triangle", .06); tone(784, .18, "triangle", .06, .09); };
 const sDing = () => { tone(880, .22, "sine", .07); tone(1175, .3, "sine", .05, .14); };
 let bgTimer = null, bgStep = 0;
-const BG_ARP = [
-  [261.63, 329.63, 392.00, 493.88, 392.00, 329.63],
-  [220.00, 261.63, 329.63, 440.00, 329.63, 261.63],
-  [196.00, 246.94, 293.66, 392.00, 293.66, 246.94],
-  [246.94, 293.66, 369.99, 493.88, 369.99, 293.66]
+const BG_CHORDS = [
+  [261.63, 329.63, 392.00, 493.88],
+  [220.00, 261.63, 329.63, 392.00],
+  [174.61, 220.00, 261.63, 329.63],
+  [196.00, 246.94, 293.66, 329.63]
 ];
-function musicNote(f, d, type, g, delay) {
+function musicPad(f, d, g, delay) {
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
     if (ac.state === "suspended") ac.resume();
-    const t = ac.currentTime + delay, o = ac.createOscillator(), v = ac.createGain();
-    o.type = type; o.frequency.setValueAtTime(f, t);
+    const t = ac.currentTime + delay, o = ac.createOscillator(), lp = ac.createBiquadFilter(), v = ac.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(f, t);
+    lp.type = "lowpass"; lp.frequency.setValueAtTime(650, t);
     v.gain.setValueAtTime(0.0001, t);
-    v.gain.linearRampToValueAtTime(g, t + 0.04);
+    v.gain.linearRampToValueAtTime(g, t + 0.45);
     v.gain.exponentialRampToValueAtTime(0.0001, t + d);
-    o.connect(v); v.connect(ac.destination); o.start(t); o.stop(t + d + 0.02);
+    o.connect(lp); lp.connect(v); v.connect(ac.destination); o.start(t); o.stop(t + d + 0.05);
   } catch (_) {}
 }
 function syncMusic() {
@@ -970,12 +971,11 @@ function syncMusic() {
   if (!S.music) return;
   const playBar = () => {
     if (!S.music) return;
-    const notes = BG_ARP[bgStep++ % BG_ARP.length];
-    musicNote(notes[0], 2.5, "sine", 0.055, 0);
-    notes.forEach((f, idx) => musicNote(f, 0.75, "triangle", 0.065, idx * 0.42));
+    const ch = BG_CHORDS[bgStep++ % BG_CHORDS.length];
+    ch.forEach((f, i) => musicPad(f, 3.6, 0.042, i * 0.08));
   };
   playBar();
-  bgTimer = setInterval(playBar, 2600);
+  bgTimer = setInterval(playBar, 3400);
 }
 let hotMsg = null;
 
