@@ -1573,6 +1573,68 @@ function viewTlv() {
       : `<button class="btn btn-ghost btn-full" data-a="tlvfinish" id="tlv-finish">אין מצלמה כרגע? להמשיך בלי תמונה ←</button>`}`;
 }
 
+
+function shareSelfie() {
+  if (!S.selfie) return;
+  const img = new Image();
+  img.onload = async () => {
+    const W = 720, H = 640;
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const ctx = c.getContext("2d");
+    // Cream passport card background
+    ctx.fillStyle = "#EFE5CE"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#B58C35"; ctx.lineWidth = 10; ctx.strokeRect(10, 10, W - 20, H - 20);
+    // Header
+    ctx.fillStyle = "#5A461C"; ctx.font = "bold 20px ui-monospace, Menlo, monospace";
+    ctx.textAlign = "left"; ctx.fillText("BEN GURION · ENTRY PASS", 34, 52);
+    ctx.textAlign = "right"; ctx.fillText("SOF -> TLV · W6 4427", W - 34, 52);
+    ctx.strokeStyle = "rgba(0,0,0,0.2)"; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+    ctx.beginPath(); ctx.moveTo(34, 68); ctx.lineTo(W - 34, 68); ctx.stroke(); ctx.setLineDash([]);
+    // Photo (cover crop into 652 x 460)
+    const px = 34, py = 86, pw = W - 68, ph = 460;
+    ctx.save(); ctx.beginPath(); ctx.rect(px, py, pw, ph); ctx.clip();
+    const ir = img.width / img.height, br = pw / ph;
+    let dw = pw, dh = ph, dx = px, dy = py;
+    if (ir > br) { dw = ph * ir; dx = px - (dw - pw) / 2; }
+    else { dh = pw / ir; dy = py - (dh - ph) / 2; }
+    ctx.drawImage(img, dx, dy, dw, dh);
+    ctx.restore();
+    ctx.strokeStyle = "#2C3E35"; ctx.lineWidth = 4; ctx.strokeRect(px, py, pw, ph);
+    // Red CLEARED · TLV stamp
+    ctx.save(); ctx.translate(155, 495); ctx.rotate(-0.16);
+    ctx.fillStyle = "rgba(255,248,236,0.9)"; ctx.fillRect(-105, -24, 210, 48);
+    ctx.strokeStyle = "#A8202B"; ctx.lineWidth = 5; ctx.strokeRect(-105, -24, 210, 48);
+    ctx.fillStyle = "#A8202B"; ctx.font = "900 22px ui-monospace, Menlo, monospace";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("CLEARED · TLV", 0, 1);
+    ctx.restore();
+    // Footer names + time
+    const total = fmtTime((S.endAt || Date.now()) - S.startAt);
+    ctx.fillStyle = "#1E1A14"; ctx.font = "bold 28px Georgia, serif";
+    ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+    ctx.fillText("נגה · אלי · יהונתן", W - 34, 598);
+    ctx.fillStyle = "#6B572D"; ctx.font = "bold 20px ui-monospace, Menlo, monospace";
+    ctx.textAlign = "left"; ctx.fillText("TIME " + total + " · GATE " + CONFIG.gate, 34, 596);
+
+    const caption = "נחתנו בנתב״ג! 🇮🇱 סיימנו את חדר הבריחה של סופיה-ת״א בזמן " + total + " — והנה הסלפי מביקורת הגבולות 😂";
+    c.toBlob(async blob => {
+      if (!blob) return;
+      const file = new File([blob], "sofia-tlv-passport-selfie.jpg", { type: "image/jpeg" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: "SOF → TLV · נחתנו!", text: caption }); return; }
+        catch (e) { if (e && e.name === "AbortError") return; }
+      }
+      // Fallback: download stamped image + open WhatsApp with caption
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = "sofia-tlv-passport-selfie.jpg";
+      document.body.appendChild(a); a.click(); a.remove();
+      toast("התמונה עם החותמת נשמרה! שלחו אותה לאלה בוואטסאפ 📲", "good");
+      setTimeout(() => { window.open("https://wa.me/?text=" + encodeURIComponent(caption), "_blank"); }, 700);
+    }, "image/jpeg", 0.9);
+  };
+  img.src = S.selfie;
+}
+
 /* ---------- End ---------- */
 function viewEnd() {
   const total = S.endAt - S.startAt;
@@ -1590,7 +1652,9 @@ function viewEnd() {
             <div class="selfie-head"><span>OFFICIAL ENTRY · TLV</span><span>SOF → TLV</span></div>
             <div class="selfie-frame"><img src="${S.selfie}" alt="סלפי נחיתה" /><div class="stamp-badge">CLEARED · TLV</div></div>
             <div class="selfie-names"><span>נגה · אלי · יהונתן</span><small>${fmtTime(total)}</small></div>
-          </div>` : ""}
+          </div>
+          <button class="btn btn-amber btn-full" data-a="shareselfie" id="share-selfie-btn">📲 לשלוח את הסלפי לאלה בוואטסאפ</button>
+          <div style="font-size:12px;color:var(--muted);text-align:center;margin-top:-6px">כשחוזרת הקליטה אחרי הנחיתה — לחיצה אחת והתמונה עם החותמת נשלחת לאלה ✈️</div>` : ""}
         <div class="end-stats">
           <div class="stat"><b>${fmtTime(total)}</b><span>זמן כולל</span></div>
           <div class="stat"><b>${S.hintsUsed}</b><span>רמזים</span></div>
@@ -1669,6 +1733,7 @@ function act(a, el) {
     case "item": openItem = openItem === d.id ? null : d.id; sTap(); render(); break;
     case "next": nextRoom(); break;
     case "party": sDing(); confetti(110); break;
+    case "shareselfie": shareSelfie(); break;
 
     case "pad": if (S.hotel.pad.length < 3) { S.hotel.pad += d.d; S.hotel.padErr = false; tone(700, .03, "sine", .04); save(); render(); } break;
     case "padclr": S.hotel.pad = ""; S.hotel.padErr = false; sTap(); save(); render(); break;
