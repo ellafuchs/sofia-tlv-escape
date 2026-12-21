@@ -848,8 +848,8 @@ const HOTSPOTS = [
     magazine: "בפינת העמוד מישהו רשם בעיפרון ספרה אחת חסרה — העתקתי לך אותה ישר לתוך לוח הסודוקו!"
   },
   {
-    panel: "על לוח המכשירים מהבהב קוד ההנמכה: 5 אותיות בעברית, מתחיל ב-נ׳ ומסתיים ב-ה׳.",
-    radio: "בקשר שומעים את מגדל הפיקוח בנתב״ג: ״אישור ל...״ — המילה שמתארת את הרגע שהגלגלים נוגעים במסלול."
+    panel: "על לוח המכשירים מהבהבת נורת אזהרה: 5 אותיות בעברית, כולן שונות, מתחילה ב-ח׳ ומסתיימת ב-ה׳.",
+    radio: "בקשר שומעים דיילת מכריזה: ״נוסעים יקרים, נא להדק...״ — 5 אותיות."
   },
   {
     sign: "ביקורת גבולות נתב״ג. שכחת פרט מהדרך? הכל שמור בתיק שלך למטה (לחצי על 🎫 כרטיס עלייה).",
@@ -882,7 +882,7 @@ const ROOMS = [
     hints: ["המלבנים (2 שורות × 3 עמודות) מסומנים בקו עבה.", "בשורה התחתונה חסרים 2, 4, 5, 6. בדקי מה כבר יש בכל עמודה."] },
   { kicker: "ROOM 08 · COCKPIT", title: "בגובה 35,000 רגל",
     intro: "הודעה דחופה מהקוקפיט: הטייס שכח את מילת הקוד להנמכה. מילה עברית אמיתית בת 5 אותיות, 6 ניסיונות. (מילים מומצאות לא עוברות!)",
-    hints: ["מה שמטוס עושה בסוף כל טיסה.", "נ _ _ _ ה"] },
+    hints: ["משהו שמהדקים במטוס לפני המראה ונחיתה.", "ח _ _ _ ה"] },
   { kicker: "ROOM 09 · TLV", title: "ביקורת גבולות, נתב״ג",
     intro: "כמעט בבית. הפקידה בוחנת את הדרכון שלך בחשדנות. שלוש שאלות אימות ועוד דרישה מפתיעה אחת — ואת בחוץ.",
     hints: ["הכל כתוב בתיק שלך למטה: לחצי על 🎫 כרטיס עלייה.", "042 · " + CONFIG.gate + " · " + CONFIG.seat] }
@@ -894,7 +894,7 @@ const ITEMS = {
   receipt: { em: "🧾", name: "קבלה ממונית", detail: "24 € · Летище София. נהג מרוצה." },
   boarding: { em: "🎫", name: "כרטיס עלייה", get detail() { return "SOF → TLV · מושב " + CONFIG.seat + " · שער: " + (S.gate && S.gate.done ? CONFIG.gate + " (השלמת בעט)" : "████ (נקרע)"); } },
   plug: { em: "🔌", name: "השקע", detail: "טלפון ב-100%. הבחור עם 3 המטענים יושב עכשיו ליד השירותים." },
-  code: { em: "📡", name: "מילת נחיתה", detail: "נחיתה. הטייס אמר תודה." }
+  code: { em: "📡", name: "קוד הקוקפיט", detail: "חגורה. הקפטן נזכר סוף סוף מה להכריז." }
 };
 
 function fresh() {
@@ -1482,7 +1482,7 @@ function viewSudoku() {
 const FIN = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
 const norm = w => [...(w || "")].map(c => FIN[c] || c).join("");
 const isHeb = c => { const n = FIN[c] || c; return n >= "א" && n <= "ת"; };
-const TARGET = norm("נחיתה");
+const TARGET = norm("חגורה");
 const HEB = "אבגדהוזחטיכלמנסעפצקרשת";
 let D5 = null, D4 = null;
 function mkSet(str, n) { const st = new Set(); for (let i = 0; i < str.length; i += n) { let w = ""; for (let j = 0; j < n; j++) w += HEB[str.charCodeAt(i + j) - 97]; st.add(w); } return st; }
@@ -1532,7 +1532,7 @@ function wEnter() {
   const g0 = norm(p.cur);
   if (!isWord(g0)) { sBad(); toast("״" + p.cur + "״ זו לא מילה. לפחות לא בעברית."); const r = document.getElementById("wrow-" + p.guesses.length); if (r) { r.classList.remove("shake"); void r.offsetWidth; r.classList.add("shake"); } return; }
   const g = g0; p.guesses.push(g); p.cur = "";
-  if (g === TARGET) { p.status = "won"; addItem("code"); setLog("״נחיתה. נכון! תודה, נוסעת במושב " + CONFIG.seat + ".״ המטוס מתחיל לרדת.", "good"); sGood(); }
+  if (g === TARGET) { p.status = "won"; addItem("code"); setLog("״חגורה! נכון! נוסעים יקרים, נא להדק... תודה, מושב " + CONFIG.seat + ".״ המטוס מתחיל לרדת.", "good"); sGood(); }
   else if (p.guesses.length >= 6) { p.status = "lost"; setLog("הטייס נאנח. ממשיכים לחוג מעל הים. נסי שוב.", "bad"); sBad(); }
   else sTap();
   save(); render();
