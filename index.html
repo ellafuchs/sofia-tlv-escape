@@ -829,7 +829,7 @@ const ROOMS = [
     intro: "נגה, אלי ויהונתן — המונית למטה והטיסה לא תחכה. שלושת הדרכונים נעולים בכספת. אלי נשבעה שהיא זוכרת את הקוד, יהונתן מצא פתק עם רמזים. לחצו על חפצים בחדר או פצחו את הקוד.",
     hints: ["738: אף ספרה לא נכונה, אז 7, 3, 8 בחוץ. ב-780 נשאר רק ה-0: הוא בקוד, אבל לא בסוף.", "ב-206 ה-0 באמצע וזה ״לא במקום״, אז 0 בהתחלה. ב-682 ה-6 לא יכול להיות ראשון (0 שם), אז 2 בסוף.", "ב-614 ספרה אחת נכונה במקום אחר. 6 כבר בחוץ, 1 אין לאן להזיז, נשאר 4 באמצע. הקוד: 042"] },
   { kicker: "ROOM 02 · TAXI", title: "מונית לשדה התעופה",
-    intro: "הלילה יורד על סופיה והנהג נעצר ברמזור. הוא מביט במראה אל נגה, אלי ויהונתן ומודיע שהוא לא זז עד שתפתרו את החידה שלו.",
+    intro: "03:20 לפנות בוקר בסופיה. הרחובות ריקים, והנהג נעצר ברמזור. הוא מביט במראה אל נגה, אלי ויהונתן ומודיע שהוא לא זז עד שתפתרו את החידה שלו.",
     hints: ["זה משהו שמשתמשים בו כשמטיילים (ויש אחד כזה על המושב ליד הנהג).", "פעם היו מקפלים אותו, היום הוא בטלפון.", "מפה"] },
   { kicker: "ROOM 03 · CHECK-IN", title: "דלפק הצ׳ק-אין",
     intro: "התור מאחוריכם מתארך. הפקידה שוקלת את המזוודה והתיק ביחד, נועלת את המסך ודורשת שתחשבו את המשקל המדויק לפני שתדפיס כרטיסי עלייה.",
@@ -1074,7 +1074,7 @@ function viewStart() {
   return `
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:10px 0;">
       <div class="pass">
-        <div class="pass-top"><span>BOARDING PASS</span><span>ESCAPE · 9 ROOMS</span></div>
+        <div class="pass-top"><span>W6 4427 · 05:45 → 08:15</span><span>ESCAPE · 9 ROOMS</span></div>
         <div class="pass-mid">
           <div><div class="code">SOF</div><div class="city">Sofia</div></div>
           <div class="plane">✈</div>
@@ -1649,7 +1649,7 @@ function act(a, el) {
 
     case "flight": {
       const i = +d.i, f = FLIGHTS[i];
-      if (f.why === "") { S.gate.done = true; setLog("W6 4427 (05:45), שער " + f.g + ". מתעכבת, אבל יוצאת. זכרי את השער.", "good"); sGood(); }
+      if (f.why === "") { S.gate.done = true; setLog("W6 4427 (05:45), שער " + f.g + ". מתעכבת, אבל יוצאת. זכרו את השער.", "good"); sGood(); }
       else { if (!S.gate.wrong.includes(i)) S.gate.wrong.push(i); setLog(f.why, "bad"); sBad(); }
       save(); render(); break;
     }
